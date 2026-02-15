@@ -316,7 +316,7 @@ static bool prepare_user_dir (const std::string&dir)
 #ifdef WIN32
 	if (mkdir (dir.c_str())) {
 #else
-	if (mkdir (dir.c_str(), 0777)) {
+	if (mkdir (dir.c_str(), 0700)) {
 #endif
 		if (errno != EEXIST) return false;
 	}
