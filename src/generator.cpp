@@ -52,7 +52,7 @@ bool ccr_rng::seed (uint bits, bool quick)
 		return false;
 	}
 	s.resize (b);
-	for (uint i = 0; i < b; ++i) f >> s[i];
+	f.read ((char*) s.data(), b);
 	f.close();
 
 	r.load_key_vector (s);
